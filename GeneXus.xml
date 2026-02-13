@@ -1,0 +1,97 @@
+<NotepadPlus>
+    <UserLang name="GeneXus" ext="gx prg" udlVersion="2.1">
+        <Settings>
+            <Global caseIgnored="yes" allowFoldOfComments="yes" foldCompact="no" forcePureLC="0" decimalSeparator="0" />
+            <Prefix Keywords1="no" Keywords2="no" Keywords3="no" Keywords4="no" Keywords5="no" Keywords6="no" Keywords7="no" Keywords8="no" />
+        </Settings>
+        <KeywordLists>
+            <!-- Comments -->
+            <Keywords name="Comments">00// 01 02 03 04</Keywords>
+            
+            <!-- Delimiters (Strings) -->
+            <Keywords name="Numbers, prefix1"></Keywords>
+            <Keywords name="Numbers, prefix2"></Keywords>
+            <Keywords name="Numbers, suffix1"></Keywords>
+            <Keywords name="Numbers, suffix2"></Keywords>
+            <Keywords name="Numbers, range"></Keywords>
+            <Keywords name="Numbers, extras1"></Keywords>
+            <Keywords name="Numbers, extras2"></Keywords>
+            
+            <!-- Operators -->
+            <Keywords name="Operators1">( ) [ ] { } , . : ; + - * / = &lt; &gt; &amp; | !</Keywords>
+            <Keywords name="Operators2">&lt;&gt; &lt;= &gt;= == != += -= *= /=</Keywords>
+            
+            <!-- Keywords Group 1: Commands -->
+            <Keywords name="Keywords1">For Each Endfor Do Case EndCase When Otherwise If Endif Else ElseIf New Delete Call Commit Return Exit Print PrintBlock Udp Msg Do While EndDo Defined Continue Break Sub EndSub Parm</Keywords>
+            
+            <!-- Keywords Group 2: Control Flow & Data -->
+            <Keywords name="Keywords2">Where Order By Desc Asc Group Count Sum Max Min Avg Into Using When None Null Empty First Only Distinct</Keywords>
+            
+            <!-- Keywords Group 3: Functions -->
+            <Keywords name="Keywords3">Str Len Trim LTrim RTrim Upper Lower Substr Val ToChar ToFormattedString YMD YMDTOD YMDHMS YmdHmsToT Today Now ServerNow ServerDateTime DToC CToD DTToT TToD Hour Minute Second Day Month Year DOW Age Add Subtract Round Int Frac Abs Sqrt Exp Udatetot Timetot Format OldValue Confirm Msg MsgBox Ask Prompt Link Call Udp ClientExecute ClientPrint HttpExecute Submit Encrypt Decrypt</Keywords>
+            
+            <!-- Keywords Group 4: Attributes & Types -->
+            <Keywords name="Keywords4">Attribute Domain Character VarChar Numeric Date DateTime Time Boolean LongVarChar BLOB Image Audio Video GeoPoint Variable Transaction Procedure WebPanel DataProvider Business Component Data Selector Theme SDT Collection List Item</Keywords>
+            
+            <!-- Keywords Group 5: Properties & Rules -->
+            <Keywords name="Keywords5">Rules Properties Default Readonly Noaccept Accept Error Nocheck Valid Values Prompt Caption Description Help Image ControlType Width Height Lines Visible Enabled GridLines ColumnTitles Class Style ClassName ThemeClass</Keywords>
+            
+            <!-- Keywords Group 6: Events -->
+            <Keywords name="Keywords6">Event Start Refresh Load Enter Exit Change Click DoubleClick OnValidate BeforeInsert AfterInsert BeforeUpdate AfterUpdate BeforeDelete AfterDelete BeforeTrn AfterTrn AfterLevel OnMessage BackError</Keywords>
+            
+            <!-- Keywords Group 7: Database & System -->
+            <Keywords name="Keywords7">Database Table Index Foreign Key Primary Key Unique Check Constraint Trigger View Stored Procedure Function Reorganize Impact Analysis Build All Rebuild Specify Create Import Export Generate Model DataStore Connection DefaultDataStore SQLStatement Execute ExecuteReader ExecuteScalar</Keywords>
+            
+            <!-- Keywords Group 8: Web & API -->
+            <Keywords name="Keywords8">WebComponent WebSession WebPanel HTTPRequest RESTful SOAP API JSON XML Export Import GXflow GeneXusServer GXquery GXtest Procedure DataProvider Service SDT Collection Consumer Provider OAuth Token Authorization Header QueryString FormData Body Response Request Method GET POST PUT DELETE PATCH</Keywords>
+        </KeywordLists>
+        <Styles>
+            <!-- Default text -->
+            <WordsStyle name="DEFAULT" fgColor="000000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Comments - Green -->
+            <WordsStyle name="COMMENT" fgColor="008000" bgColor="FFFFFF" fontName="" fontStyle="2" nesting="0" />
+            <WordsStyle name="COMMENT LINE" fgColor="008000" bgColor="FFFFFF" fontName="" fontStyle="2" nesting="0" />
+            
+            <!-- Numbers - Red/Orange -->
+            <WordsStyle name="NUMBER" fgColor="FF8000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Keywords1: Commands - Blue Bold -->
+            <WordsStyle name="KEYWORD1" fgColor="0000FF" bgColor="FFFFFF" fontName="" fontStyle="1" nesting="0" />
+            
+            <!-- Keywords2: Control Flow - Dark Blue -->
+            <WordsStyle name="KEYWORD2" fgColor="000080" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Keywords3: Functions - Purple -->
+            <WordsStyle name="KEYWORD3" fgColor="8000FF" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Keywords4: Attributes & Types - Teal -->
+            <WordsStyle name="KEYWORD4" fgColor="008080" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Keywords5: Properties - Dark Red -->
+            <WordsStyle name="KEYWORD5" fgColor="800000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Keywords6: Events - Magenta -->
+            <WordsStyle name="KEYWORD6" fgColor="FF00FF" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Keywords7: Database - Brown -->
+            <WordsStyle name="KEYWORD7" fgColor="804000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Keywords8: Web & API - Dark Green -->
+            <WordsStyle name="KEYWORD8" fgColor="006400" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            
+            <!-- Operators - Black Bold -->
+            <WordsStyle name="OPERATOR" fgColor="000000" bgColor="FFFFFF" fontName="" fontStyle="1" nesting="0" />
+            
+            <!-- Delimiters (Strings) - Red -->
+            <WordsStyle name="DELIMITER1" fgColor="FF0000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITER2" fgColor="FF0000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITER3" fgColor="FF0000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITER4" fgColor="000000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITER5" fgColor="000000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITER6" fgColor="000000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITER7" fgColor="000000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+            <WordsStyle name="DELIMITER8" fgColor="000000" bgColor="FFFFFF" fontName="" fontStyle="0" nesting="0" />
+        </Styles>
+    </UserLang>
+</NotepadPlus>

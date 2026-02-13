@@ -1,0 +1,320 @@
+// ============================================================================
+// GeneXus Syntax Example - Test File
+// Purpose: Demonstrate all syntax highlighting features
+// ============================================================================
+
+// ===== 1. BASIC COMMANDS =====
+
+// For Each loop with conditions
+For Each Customer
+    Where CustomerActive = 1
+    Order CustomerName Desc
+    
+    &CustomerCount += 1
+    Print(CustomerName)
+EndFor
+
+// ===== 2. CONTROL STRUCTURES =====
+
+// If-Else-ElseIf structure
+If &Amount > 1000
+    &Discount = 10
+ElseIf &Amount > 500
+    &Discount = 5
+Else
+    &Discount = 0
+Endif
+
+// Do Case structure
+Do Case
+    Case &Status = "Active"
+        &Message = "Customer is active"
+    Case &Status = "Pending"
+        &Message = "Pending approval"
+    Case &Status = "Inactive"
+        &Message = "Customer is inactive"
+    Otherwise
+        &Message = "Unknown status"
+EndCase
+
+// Do While loop
+&Counter = 1
+Do While &Counter <= 10
+    &Result = &Counter * 2
+    &Counter += 1
+EndDo
+
+// ===== 3. STRING FUNCTIONS =====
+
+&Name = "Fernando Cañete"
+&NameUpper = Upper(&Name)
+&NameLower = Lower(&Name)
+&NameTrimmed = Trim(&Name)
+&NameLength = Len(&Name)
+&FirstName = Substr(&Name, 1, 8)
+
+// ===== 4. DATE AND TIME FUNCTIONS =====
+
+&Today = Today()
+&Now = Now()
+&ServerNow = ServerNow()
+&FormattedDate = DToC(&Today)
+&CurrentYear = Year(&Today)
+&CurrentMonth = Month(&Today)
+&CurrentDay = Day(&Today)
+&CurrentHour = Hour(&Now)
+
+// Date calculations
+&StartDate = YMD(2026, 1, 1)
+&EndDate = YMD(2026, 12, 31)
+&Age = Age(&StartDate, &EndDate)
+
+// ===== 5. NUMERIC FUNCTIONS =====
+
+&Number = 123.456
+&Rounded = Round(&Number, 2)
+&Integer = Int(&Number)
+&Fraction = Frac(&Number)
+&Absolute = Abs(-100)
+&SquareRoot = Sqrt(16)
+
+// ===== 6. DATABASE OPERATIONS =====
+
+// Insert new record
+New
+    CustomerName = &Name
+    CustomerEmail = &Email
+    CustomerActive = 1
+    CustomerDate = &Today
+When Duplicate
+    Msg("Customer already exists!")
+EndNew
+
+// Update records
+For Each Customer
+    Where CustomerCity = "Montevideo"
+    CustomerActive = 1
+    CustomerLastUpdate = &Now
+EndFor
+
+// Delete records
+For Each Customer
+    Where CustomerInactive = 1
+    Delete
+EndFor
+
+// ===== 7. NESTED FOR EACH =====
+
+For Each Category
+    Order CategoryName
+    
+    &CategoryTotal = 0
+    
+    For Each Product
+        Where ProductActive = 1
+        &CategoryTotal += ProductPrice
+    EndFor
+    
+    Print("Category: " + CategoryName + " - Total: " + Str(&CategoryTotal))
+EndFor
+
+// ===== 8. USER INTERACTION =====
+
+// Messages
+Msg("Operation completed successfully!")
+
+// Confirmation
+If Confirm("Do you want to continue?")
+    Call(ProcessData)
+Endif
+
+// Prompt for input
+Ask("Enter customer name:", &CustomerName)
+
+// ===== 9. PROCEDURE CALLS =====
+
+// Call another procedure
+Call(CustomerReport, &CustomerID)
+
+// Call with parameters
+Udp(CalculateTotal, &Amount, &Discount, &Tax, &Total)
+
+// ===== 10. WEB COMPONENTS =====
+
+// WebPanel events
+Event Start
+    &CustomerList.Load()
+    Grid1.Refresh()
+End
+
+Event 'Refresh'
+    &Filter = CustomerName
+    CustomerGrid.Load()
+End
+
+Event btnSearch.Click
+    &SearchText = Trim(txtSearch.Text)
+    If Not &SearchText.IsEmpty()
+        For Each Customer
+            Where CustomerName Like &SearchText
+            &Results.Add(CustomerName)
+        EndFor
+    Endif
+End
+
+// ===== 11. HTTP AND API CALLS =====
+
+&HttpClient = New HTTPClient()
+&HttpClient.BaseURL = "https://api.example.com"
+&HttpClient.AddHeader("Authorization", "Bearer " + &Token)
+
+&Response = &HttpClient.Execute("GET", "/customers")
+If &Response.StatusCode = 200
+    &JSON = &Response.ToString()
+Endif
+
+// ===== 12. SDT OPERATIONS =====
+
+&Customer = New()
+&Customer.Name = "Fernando"
+&Customer.Email = "fernando@example.com"
+&Customer.Active = True
+
+&CustomerList = New()
+&CustomerList.Add(&Customer)
+
+For Each &Item In &CustomerList
+    Print(&Item.Name)
+EndFor
+
+// ===== 13. TRANSACTION RULES =====
+
+// Rules definition
+Rules
+    Default(CustomerDate, Today())
+    Default(CustomerActive, 1)
+    Readonly(CustomerID)
+    Error("Email is required!") If CustomerEmail.IsEmpty()
+    Valid(CustomerCountry, CountryTable, CountryID)
+EndRules
+
+// ===== 14. DATA TYPES AND VARIABLES =====
+
+// Variable declarations
+&CharVar is Character(50)
+&NumVar is Numeric(10.2)
+&DateVar is Date
+&DateTimeVar is DateTime
+&BoolVar is Boolean
+&BlobVar is BLOB
+
+// Attribute types
+Attribute CustomerName : Character(100)
+Attribute CustomerEmail : VarChar(200)
+Attribute CustomerAge : Numeric(3)
+Attribute CustomerBirthDate : Date
+Attribute CustomerRegistered : DateTime
+Attribute CustomerActive : Boolean
+
+// ===== 15. ADVANCED DATABASE =====
+
+// Create index
+Index CustomerNameIdx
+    CustomerName
+
+// Foreign key
+Foreign Key (CustomerID)
+    References Customer(CustomerID)
+
+// Stored procedure call
+SQLStatement
+    Execute "sp_UpdateCustomers"
+    ExecuteReader
+EndSQLStatement
+
+// ===== 16. ERROR HANDLING =====
+
+Commit On Exit
+
+If Defined(&Variable)
+    Process(&Variable)
+Else
+    &Variable = Default()
+Endif
+
+// ===== 17. PRINT AND OUTPUT =====
+
+PrintBlock Header
+    Print("Customer Report")
+    Print("Date: " + DToC(Today()))
+EndPrintBlock
+
+For Each Customer
+    PrintBlock Detail
+        Print(CustomerName)
+        Print(CustomerEmail)
+    EndPrintBlock
+EndFor
+
+// ===== 18. COMPLEX BUSINESS LOGIC =====
+
+Sub ProcessOrder(&OrderID)
+    For Each OrderItem
+        Where OrderItemOrderID = &OrderID
+        
+        &SubTotal += OrderItemAmount
+        
+        // Apply discount
+        If &SubTotal > 1000
+            &DiscountPercent = 10
+        Endif
+    EndFor
+    
+    &Discount = &SubTotal * &DiscountPercent / 100
+    &Tax = (&SubTotal - &Discount) * 0.22
+    &Total = &SubTotal - &Discount + &Tax
+    
+    Return &Total
+EndSub
+
+// Call the subroutine
+&OrderTotal = ProcessOrder(&CurrentOrderID)
+
+// ===== 19. PROPERTIES =====
+
+Properties
+    Caption = "Customer Management"
+    Width = 800
+    Height = 600
+    Visible = True
+    Enabled = True
+    ControlType = Grid
+EndProperties
+
+// ===== 20. DATA PROVIDER =====
+
+DataProvider CustomerProvider
+    Source
+        For Each Customer
+            Where CustomerActive = 1
+            Order CustomerName
+        EndFor
+    EndSource
+EndDataProvider
+
+// ===== END OF EXAMPLE =====
+
+// This file demonstrates:
+// - All major GeneXus commands
+// - Control structures
+// - Functions (string, date, numeric)
+// - Database operations (New, For Each, Delete)
+// - Web components and events
+// - API calls and HTTP
+// - SDTs and collections
+// - Transaction rules
+// - Variables and data types
+// - Subroutines
+// - And more!
+
+// Use this file to test syntax highlighting in Notepad++

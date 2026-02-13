@@ -1,0 +1,64 @@
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Temporary files
+*.tmp
+*.temp
+
+# Compressed files (except releases)
+*.zip
+*.tar.gz
+*.rar
+!releases/*.zip
+
+# Log files
+*.log
+
+# Test files
+test.gx
+test.prg
+example_*.gx
+
+# Distribution files (generated)
+dist/
+build/
+*.exe
+
+# Node modules (if we add build tools later)
+node_modules/
+package-lock.json
+
+# Python (if we add scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+
+# Documentation build artifacts
+docs/_build/
+docs/.doctrees/
+
+# Personal notes
+notes.txt
+TODO.txt
